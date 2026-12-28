@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NormalScroll: natural trackpad, normal mouse wheel</title>
+<meta name="description" content="A tiny free macOS menu bar app. Keep natural scrolling on the trackpad and make the mouse wheel scroll the traditional way.">
+<meta property="og:title" content="NormalScroll">
+<meta property="og:description" content="Natural scrolling on the trackpad, traditional scrolling on the mouse wheel. A tiny free macOS app.">
+<meta property="og:image" content="https://andreibadescu.github.io/NormalScroll/icon.png">
+<meta property="og:url" content="https://andreibadescu.github.io/NormalScroll/">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg: #fff; --fg: #1d1d1f; --muted: #6e6e73; --card: #f5f5f7; --accent: #3a6df0; --code: #e8e8ed; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #000; --fg: #f5f5f7; --muted: #a1a1a6; --card: #1c1c1e; --accent: #5e8bff; --code: #2c2c2e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.55;
+         font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 64px 24px 48px; }
+  header { text-align: center; }
+  header img { width: 128px; height: 128px; }
+  h1 { font-size: 48px; line-height: 1.1; margin: 16px 0 8px; letter-spacing: -0.02em; }
+  .tagline { font-size: 22px; color: var(--muted); margin: 0 0 28px; }
+  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .button { display: inline-block; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+  .primary { background: var(--accent); color: #fff; }
+  .secondary { background: var(--card); color: var(--fg); }
+  .small { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  h2 { font-size: 28px; margin: 56px 0 16px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border-radius: 16px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  ol { padding-left: 22px; }
+  li { margin-bottom: 10px; }
+  code { background: var(--code); border-radius: 6px; padding: 2px 6px; font-size: 14px;
+         font-family: ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
+  a { color: var(--accent); }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 64px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="NormalScroll icon">
+    <h1>NormalScroll</h1>
+    <p class="tagline">Natural scrolling on the trackpad.<br>Normal scrolling on the mouse wheel.</p>
+    <div class="buttons">
+      <a class="button primary" href="https://github.com/andreibadescu/NormalScroll/releases/latest/download/NormalScroll.dmg">Download for Mac</a>
+      <a class="button secondary" href="https://github.com/andreibadescu/NormalScroll">View on GitHub</a>
+    </div>
+    <p class="small">Free and open source. For Apple Silicon Macs with macOS 13 or later. Under 400 KB.</p>
+  </header>
+
+  <h2>The problem</h2>
+  <p>macOS has one scroll direction for every device. "Natural" scrolling feels right on a trackpad,
+  but it makes a mouse wheel scroll backwards. Turn it off and the trackpad feels wrong instead.</p>
+  <p>NormalScroll reverses only the mouse wheel, so each device scrolls the way you expect.</p>
+
+  <h2>Why NormalScroll</h2>
+  <div class="grid">
+    <div class="card"><h3>Tiny</h3><p>One Swift file of about 80 lines. No dependencies, no settings, no updater.</p></div>
+    <div class="card"><h3>Private</h3><p>Runs in the App Sandbox with no network access and no access to your files.</p></div>
+    <div class="card"><h3>Automatic</h3><p>Works with ordinary wheel mice, wired or wireless. The trackpad and Magic Mouse stay natural.</p></div>
+    <div class="card"><h3>Light</h3><p>Uses no CPU while you aren't scrolling. Lives in the menu bar, not the Dock.</p></div>
+  </div>
+
+  <h2 id="install">Install</h2>
+  <ol>
+    <li><a href="https://github.com/andreibadescu/NormalScroll/releases/latest/download/NormalScroll.dmg">Download NormalScroll.dmg</a>,
+      open it and drag NormalScroll to Applications.</li>
+    <li>The app isn't notarized, so macOS blocks it the first time. Allow it in
+      <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run
+      <code>xattr -dr com.apple.quarantine /Applications/NormalScroll.app</code>.</li>
+    <li>Open it and give it permission in <strong>System Settings → Privacy &amp; Security</strong>:
+      <ul>
+        <li><strong>macOS 27.3 and later:</strong> System &amp; App Protection Override → <strong>+</strong> →
+          NormalScroll → <strong>Override System Protections</strong>. "Choose Apps" isn't enough.</li>
+        <li><strong>macOS 27.0 to 27.2:</strong> Device Control and Data Access.</li>
+        <li><strong>macOS 13 to 26:</strong> Accessibility.</li>
+      </ul>
+    </li>
+  </ol>
+  <p>It starts working as soon as you allow it. Use the mouse icon in the menu bar to turn on
+  <strong>Launch at Login</strong> or to quit.</p>
+
+  <h2>How it works</h2>
+  <p>Mouse wheels send stepped scroll events, while trackpads and the Magic Mouse send smooth ones.
+  NormalScroll watches scroll events only and flips the stepped ones, vertical and horizontal. Nothing
+  is logged, stored or sent anywhere.</p>
+  <p>macOS has no narrower permission that lets an app change scroll events, which is why it asks for
+  that one. You can read the <a href="https://github.com/andreibadescu/NormalScroll/blob/main/main.swift">whole source</a>
+  in a couple of minutes.</p>
+
+  <footer>
+    <p>MIT License · <a href="https://github.com/andreibadescu/NormalScroll">Source</a> ·
+    <a href="https://github.com/andreibadescu/NormalScroll#troubleshooting">Troubleshooting</a> ·
+    <a href="https://github.com/andreibadescu/NormalScroll/issues">Report a problem</a></p>
+  </footer>
+</main>
+</body>
+</html>
